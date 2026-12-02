@@ -60,7 +60,10 @@ def main():
 
         def search(q):
             pg.fill("#xq", "")
-            pg.type("#xq", q, delay=110)
+            pg.focus("#xq")
+            for ch in q:  # 영문·한글 섞인 검색어는 키 흉내(type) 대신 글자를 직접 넣는다
+                pg.keyboard.insert_text(ch)
+                pg.wait_for_timeout(110)
             pg.click("#xgo")
             pg.wait_for_function("q => { const r = document.querySelector('#xres'); return r && r.querySelector('.x-hit') && document.querySelector('#xq').value === q && !r.innerText.includes('찾는 중'); }", arg=q, timeout=60_000)
 
