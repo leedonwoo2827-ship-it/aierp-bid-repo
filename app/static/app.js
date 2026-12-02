@@ -71,6 +71,8 @@ function renderNav() {
   const sheets = CFG.sheets.map((s) => [s, link({ type: "sheet", name: s.name }, s.label || s.name)]);
   const forms = (CFG.forms || []).map((f, i) => [f, link({ type: "form", i }, f.label)]);
   let h = CFG.hide_dashboard ? "" : link({ type: "dashboard" }, "대시보드");
+  const tabs = (CFG.tabs || []).filter((t) => CFG.is_local || !t.admin); // 추가 탭 (솔루션 확장 지점)
+  if (tabs.length) h += `<div class="group">${esc(CFG.tabs_group || "작업")}</div>` + tabs.map((t) => link({ type: "tab", id: t.id }, t.label)).join("");
   const userSheets = sheets.filter(([x]) => !x.admin), userForms = forms.filter(([x]) => !x.admin);
   if (userSheets.length) h += `<div class="group">대장</div>` + userSheets.map(([, a]) => a).join("");
   if (userForms.length) h += `<div class="group">도구</div>` + userForms.map(([, a]) => a).join("");
@@ -98,9 +100,30 @@ async function show(v) {
     if (v.type === "dashboard") await showDashboard();
     else if (v.type === "sheet") await showSheet(v.name);
     else if (v.type === "form") showForm(CFG.forms[v.i]);
+    else if (v.type === "tab") await showTab(v.id, v.arg);
   } catch (e) {
     $("#main").innerHTML = `<h2>열 수 없습니다</h2><p class="desc">${esc(e.message)}</p>`;
   }
+}
+
+// ---------- 추가 탭 (솔루션 확장 지점) ----------
+// solution.json "tabs": [{"id": "search", "label": "검색", "script": "/ext/search.js"}]
+// 탭 스크립트는 window.ERP_TABS[id] = async (main, arg) => { ... } 를 등록한다. 공용 함수는 window.ERP.
+window.ERP_TABS = window.ERP_TABS || {};
+const loadedScripts = {};
+function loadScript(src) {
+  if (!loadedScripts[src]) loadedScripts[src] = new Promise((ok, bad) => {
+    const el = document.createElement("script");
+    el.src = src; el.onload = ok; el.onerror = () => bad(new Error("탭 스크립트를 못 읽음: " + src));
+    document.head.appendChild(el);
+  });
+  return loadedScripts[src];
+}
+async function showTab(id, arg) {
+  const t = (CFG.tabs || []).find((x) => x.id === id);
+  if (!t) throw new Error("없는 탭: " + id);
+  if (!window.ERP_TABS[id]) await loadScript(t.script);
+  await window.ERP_TABS[id]($("#main"), arg);
 }
 
 // ---------- 대시보드 ----------
@@ -456,4 +479,5 @@ $("#input").onkeydown = (e) => {
   if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("#composer").requestSubmit(); }
 };
 
+window.ERP = { api, esc, fmt, toast, md, renderValue, show, send: (t) => send(t), get cfg() { return CFG; } };
 boot();

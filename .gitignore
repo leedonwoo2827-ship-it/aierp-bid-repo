@@ -4,3 +4,10 @@ __pycache__/
 data/*
 !data/.gitkeep
 _context/실자료/
+inbox/
+report/
+output/_tmp/
+poc/measure_log.txt
+poc/shots/_draft.pdf
+_context/작업계획.md
+output/

@@ -1,0 +1,28 @@
+/* 추가 탭 공용 스타일 (검색·새 제안서) */
+.x-filters { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:6px 0 12px; }
+.x-filters select, .x-filters input[type=search] { border:1px solid var(--line); border-radius:10px; padding:7px 10px; background:var(--panel); font:inherit; }
+.x-filters input[type=search] { min-width:260px; flex:1; font-size:15px; }
+.x-filters label.ck { display:flex; gap:4px; align-items:center; color:var(--muted); font-size:13px; }
+.x-hits { display:flex; flex-direction:column; gap:10px; }
+.x-hit { background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:12px 14px; }
+.x-hit .t { font-weight:700; }
+.x-hit .s { margin:6px 0; line-height:1.6; color:#2c312b; font-size:13.5px; }
+.x-hit mark { background:#fff1a8; padding:0 2px; border-radius:3px; }
+.x-badge { display:inline-block; font-size:11px; border-radius:999px; padding:1px 8px; background:var(--chip); color:#3d443b; margin-right:4px; }
+.x-badge.ocr { background:#fde8d4; color:#8a4b12; }
+.x-badge.ok { background:#dff3e4; color:var(--ok); }
+.x-badge.bad { background:#fbe1de; color:var(--bad); }
+.x-badge.warn { background:#fdf0d5; color:var(--warn); }
+.x-hit .a { display:flex; gap:6px; flex-wrap:wrap; }
+.x-hit .a a, .x-hit .a button { font-size:12px; padding:3px 10px; }
+.x-page { white-space:pre-wrap; background:#fafbf8; border:1px solid var(--line); border-radius:10px; padding:10px 12px; font-size:12.5px; max-height:320px; overflow:auto; margin-top:8px; }
+.x-steps { display:flex; gap:6px; flex-wrap:wrap; margin:4px 0 14px; }
+.x-steps span { font-size:12px; padding:4px 10px; border-radius:999px; background:var(--chip); color:var(--muted); }
+.x-steps span.on { background:var(--ink); color:#fff; }
+.x-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:12px; }
+.x-sec h3 { margin:0 0 8px; font-size:15px; }
+.x-sec table { width:100%; border-collapse:collapse; font-size:13px; }
+.x-sec th, .x-sec td { border-bottom:1px solid var(--line); padding:6px 6px; text-align:left; vertical-align:top; overflow-wrap:anywhere; }
+.x-sec th { color:var(--muted); font-weight:600; font-size:12px; }
+.x-sum { font-weight:700; margin:2px 0 8px; }
+.x-cta { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }

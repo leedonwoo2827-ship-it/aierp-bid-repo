@@ -258,6 +258,18 @@ def index():
 
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
 
+# ---- 솔루션 확장 지점 (추가 탭) ----
+# domain/routes.py 에 router(APIRouter)가 있으면 /api/x 아래에 붙이고, domain/static/ 은 /ext 로 연다.
+# 화면 탭은 solution.json 의 "tabs": [{"id", "label", "script": "/ext/xxx.js"}] 로 등록한다 (app.js 참고).
+try:
+    from domain.routes import router as _domain_router  # noqa: E402
+    app.include_router(_domain_router, prefix="/api/x")
+except ImportError as _e:
+    if "domain.routes" not in str(_e):
+        raise
+if (ROOT / "domain" / "static").is_dir():
+    app.mount("/ext", StaticFiles(directory=ROOT / "domain" / "static"), name="ext")
+
 
 if __name__ == "__main__":
     import uvicorn
