@@ -375,7 +375,9 @@ def sync_sheets(con=None) -> None:
                      "발주처": d["issuer"], "사업유형": d["ptype"], "국가": d["country"], "연도": d["year"],
                      "버전": d["version"].split("|")[0], "최종본": d["is_final"], "쪽수": d["pages"],
                      "텍스트방식": d["text_mode"], "OCR신뢰도": d["ocr_conf"], "개인정보": d["has_pii"],
-                     "열람범위": prev.get("열람범위") or d["scope"], "상태": prev.get("상태") or d["status"],
+                     "열람범위": prev.get("열람범위") or d["scope"],
+                     # 사람이 '확정'한 것만 지킨다 (예전 자동 판정 '검토필요'가 남지 않게)
+                     "상태": "확정" if prev.get("상태") == "확정" else d["status"],
                      "원본파일": d["path"]})
     store.write_sheet("문서대장", rows)
     store.write_sheet("문단은행", paragraph_bank(con))

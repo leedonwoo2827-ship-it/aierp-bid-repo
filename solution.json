@@ -51,7 +51,8 @@
         },
         {
           "name": "연도",
-          "type": "number"
+          "type": "number",
+          "format": "plain"
         },
         {
           "name": "버전"
@@ -61,7 +62,8 @@
         },
         {
           "name": "쪽수",
-          "type": "number"
+          "type": "number",
+          "format": "plain"
         },
         {
           "name": "텍스트방식"
@@ -102,7 +104,8 @@
         },
         {
           "name": "연도",
-          "type": "number"
+          "type": "number",
+          "format": "plain"
         },
         {
           "name": "사업명",
@@ -139,7 +142,8 @@
         },
         {
           "name": "순위",
-          "type": "number"
+          "type": "number",
+          "format": "plain"
         },
         {
           "name": "탈락사유/평가의견",
@@ -179,7 +183,8 @@
         },
         {
           "name": "연도",
-          "type": "number"
+          "type": "number",
+          "format": "plain"
         },
         {
           "name": "금액",
@@ -187,7 +192,8 @@
         },
         {
           "name": "경력년수",
-          "type": "number"
+          "type": "number",
+          "format": "plain"
         },
         {
           "name": "자격·인증",
@@ -228,14 +234,16 @@
           "width": 160
         },
         {
-          "name": "쪽"
+          "name": "쪽",
+          "format": "plain"
         },
         {
           "name": "수주기여"
         },
         {
           "name": "사용횟수",
-          "type": "number"
+          "type": "number",
+          "format": "plain"
         }
       ]
     },

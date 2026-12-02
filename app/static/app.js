@@ -6,6 +6,7 @@ const fmt = (v, f) => {
   if (typeof v === "number") {
     if (f === "pct") return (v * 100).toFixed(1) + "%";
     if (f === "won") return Math.round(v).toLocaleString("ko-KR") + "원";
+    if (f === "plain") return String(v); // 연도·번호처럼 쉼표 없이
     return Number.isInteger(v) ? v.toLocaleString("ko-KR") : v.toLocaleString("ko-KR", { maximumFractionDigits: 2 });
   }
   return String(v);
@@ -149,6 +150,7 @@ async function showSheet(name, keep = {}) {
   const where = st.status && s.status_column ? JSON.stringify({ [s.status_column]: st.status }) : "";
   const d = await api(`/api/sheet/${encodeURIComponent(name)}?q=${encodeURIComponent(st.q)}&where=${encodeURIComponent(where)}`);
   const cols = (s.columns || []).map((c) => c.name);
+  const colFmt = Object.fromEntries((s.columns || []).map((c) => [c.name, c.format]));
   let h = `<h2>${esc(s.label || s.name)}</h2><p class="desc">${esc(s.desc || "")}${s.key ? " · 칸을 눌러 바로 고칠 수 있습니다" : ""}</p>`;
   h += `<div class="toolbar"><input type="search" id="q" placeholder="검색" value="${esc(st.q)}">`;
   if (s.statuses) {
@@ -167,7 +169,7 @@ async function showSheet(name, keep = {}) {
       if (c === s.status_column && s.statuses && editable) {
         h += `<td><select data-col="${esc(c)}">${s.statuses.map((x) => `<option ${x === v ? "selected" : ""}>${esc(x)}</option>`).join("")}</select></td>`;
       } else {
-        h += `<td class="${isNum ? "num" : ""}" ${editable ? `contenteditable="true" data-col="${esc(c)}"` : ""}>${esc(fmt(v))}</td>`;
+        h += `<td class="${isNum ? "num" : ""}" ${editable ? `contenteditable="true" data-col="${esc(c)}"` : ""}>${esc(fmt(v, colFmt[c]))}</td>`;
       }
     }
     h += `</tr>`;
